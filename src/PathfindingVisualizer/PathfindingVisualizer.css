@@ -1,66 +1,19 @@
-/* PathfindingVisualizer.css */
+/* ===================================================================
+   PATHFINDING VISUALIZER STYLES — Grid Layout
+   =================================================================== */
 
+/* The grid container that holds all rows */
 .grid {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0;
+  user-select: none;          /* Prevent text selection while drawing walls */
+  -webkit-user-select: none;
 }
 
+/* Each row of nodes in the grid */
 .grid-row {
   display: flex;
-}
-
-.butt {
-  margin: 20px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  background-color: #007bff;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.butt:hover {
-  background-color: #0056b3;
-}
-
-.visualize-button-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-/* PathfindingVisualizer.css */
-
-.grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.grid-row {
-  display: flex;
-}
-
-.butt {
-  margin: 10px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  background-color: #007bff;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.butt:hover {
-  background-color: #0056b3;
-}
-
-.visualize-button-container,
-.button-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
+  gap: 0;
 }

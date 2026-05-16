@@ -1,28 +1,129 @@
+/* ===================================================================
+   NODE STYLES — Individual Grid Cells with Animations
+   ===================================================================
+   Each node is a small square in the grid. Different states get
+   different colors and animations to create a beautiful visualization.
+   =================================================================== */
+
+/* ---------- Base Node ---------- */
 .node {
-  width: 25px;
-  height: 25px;
-  background-color: white;
-  border: 1px solid black;
-  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: background-color 80ms ease;
+  cursor: pointer;
 }
 
-
-
-.node-finish {
-  background-color: red;
+.node:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
-.node-wall {
-  background-color: black;
-}
-
-.node-visited {
-  background-color: yellow;
-}
+/* ---------- Start Node (Green / Emerald) ---------- */
 .node-start {
-  background-color: green;
+  background-color: var(--color-success) !important;
+  border-color: rgba(0, 255, 136, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+  cursor: grab;
+  z-index: 2;
 }
 
+.node-start:active {
+  cursor: grabbing;
+}
+
+/* ---------- End / Finish Node (Pink-Red) ---------- */
+.node-finish {
+  background-color: var(--color-danger) !important;
+  border-color: rgba(255, 51, 102, 0.5);
+  box-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
+  cursor: grab;
+  z-index: 2;
+}
+
+.node-finish:active {
+  cursor: grabbing;
+}
+
+/* ---------- Wall Node ---------- */
+.node-wall {
+  background-color: var(--color-wall) !important;
+  border-color: rgba(74, 74, 106, 0.6);
+  animation: wallAppear 200ms ease;
+}
+
+@keyframes wallAppear {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Visited Node (Cyan ripple animation) ---------- */
+.node-visited {
+  animation: visitedAnimation 600ms ease forwards;
+}
+
+@keyframes visitedAnimation {
+  0% {
+    transform: scale(0.3);
+    background-color: #7c4dff;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(1.15);
+    background-color: #536dfe;
+    border-radius: 30%;
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(0.95);
+    background-color: #00b8d4;
+    border-radius: 10%;
+  }
+  100% {
+    transform: scale(1);
+    background-color: rgba(0, 212, 255, 0.35);
+    border-color: rgba(0, 212, 255, 0.15);
+    border-radius: 0;
+    opacity: 1;
+  }
+}
+
+/* ---------- Shortest Path Node (Golden glow animation) ---------- */
 .node-shortest-path {
-  background-color: blue;
+  animation: shortestPathAnimation 500ms ease forwards;
+}
+
+@keyframes shortestPathAnimation {
+  0% {
+    transform: scale(0.6);
+    background-color: var(--color-primary);
+    border-radius: 50%;
+  }
+  50% {
+    transform: scale(1.2);
+    background-color: #ffab00;
+    border-radius: 25%;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    background-color: var(--color-secondary);
+    border-color: rgba(255, 215, 0, 0.3);
+    border-radius: 0;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+  }
 }
