@@ -2,6 +2,8 @@
 
 Pathfinding Visualizer is a web-based tool for visualizing various pathfinding algorithms. It allows users to draw walls and set start and end points to see how different algorithms find the shortest path.
 
+#LIVE https://pathfinding-visualiser-virid.vercel.app/
+
 ## Features
 
 - Visualize popular pathfinding algorithms like Dijkstra and A*.
